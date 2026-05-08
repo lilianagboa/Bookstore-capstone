@@ -1,0 +1,19 @@
+
+<nav> 
+    <div class="site-title"> 
+        <a href="/"> <h1>The Quiet Corner</h1> </a>
+        <p> Where every book has a home. </p>
+    </div>
+    <ul class="nav-headers"> 
+        <li> <a href="/"> Home </a></li>
+    
+    <% if (user) { %>
+        <li> <a href="/myShelf"> My Shelf </a></li>
+        <li> <a href="/auth/logout"> Log out </a></li>
+    <% } else { %>
+        <li> <a href="/signup"> Sign up </a></li>
+        <li> <a href="/login"> Log in </a></li>
+    <% } %>
+
+    </ul>
+</nav>

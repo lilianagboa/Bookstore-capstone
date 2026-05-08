@@ -1,0 +1,33 @@
+<html lang = "en">
+
+<%- include('./partials/head.ejs') %>
+
+<%- include('./partials/nav.ejs') %>
+
+<div class="bookshelf-page"> 
+    <h1 class="title"> MY SHELF </h1>
+
+    <div class="book-list">
+
+        <% if (books.length === 0) { %>
+            <p>Your shelf is empty! Browse for books to add to your shelf!</p>
+        <% } else { %> 
+        <% books.forEach(book => { %>
+            <div class="book-card">
+
+                <img src="<%= book.image %>" alt="<%= book.title %>" width="100">
+                <h2><%= book.title %></h2>
+                <p> Author: <%= book.author %> </p>
+                <p> <%= book.description %> </p>
+    
+            </div>
+        <% }) %>
+        <% } %>
+    
+    <button onclick="window.location.href='/browse'"> Browse for more books! </button>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
+
+</html>
